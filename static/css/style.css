@@ -28,6 +28,7 @@ h1, h2 {
 main {
     background-color: #f5f1e8;
     margin-top: 20px;
+    margin-bottom: 20px;
     padding: 5px;
     width: 90%;
     border: 2px solid #5a6b8c;
@@ -46,7 +47,7 @@ main {
     transform: translateX(-50%);    /* Puxa metade da largura dele para trás, centralizando */
     z-index: 1000;                  /* Garante que fique por cima de outros conteúdos */
 }
-.quadro_solicitacoes {
+.quadro_mostrar {
     /* background-color: #f28d52; */
     padding: 15px;
     display: flex;
@@ -54,7 +55,7 @@ main {
     gap: 20px;
     flex-wrap: wrap;
 }
-.card_solicitacao {
+.card_mostrar {
     background-color: #dce8e5;
     padding: 12px;
     border: black 2px solid;
@@ -119,5 +120,6 @@ hr {
     height: 80px;
 }
 #nav .nav-link {
-    margin: 7px
+    margin: 7px;
+    height: 60px;
 }

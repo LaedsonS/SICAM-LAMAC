@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content%}
+
+<main>
+    <h3>Máquinas:</h2>
+
+    <div class="quadro_mostrar">
+    {% for m in maquinas %}
+        <div class="card_mostrar">
+            <h5>Modelo/Marca da máquina: {{ m.modelo_computador }}</h5>
+            <h5>Modelo/Marca do processador: {{ m.modelo_processador }}</h5>
+            <p>Defeito: {{ m.defeito }}</p>
+            <p>Data da entrada: {{ m.data }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p class="text-muted">Não há nenhuma máquina cadastrada ainda.</p>
+    {% endfor %}
+    </div>
+
+</main>
+{% endblock %}

@@ -19,6 +19,7 @@ class CadastroSolicitacao(forms.Form):
     )
     descricao = forms.CharField(
             label='Descricao',
+            required=False,
             widget=forms.Textarea(attrs={
                 'class':'form-control',
                 'placeholder':'Informe o problema da máquina',
@@ -31,15 +32,6 @@ class CadastroSolicitacao(forms.Form):
         return cleaned_data
 
 class CadastroMaquinaForm(forms.Form):
-    nome_proprietario = forms.CharField(
-        label='Nome do proprietário da máquina',
-        widget=forms.TextInput(attrs={
-            'class':'form-control',
-            'placeholder':'Informe o nome do proprietário da máquina',
-            'autocomplete':'name',
-            'autofocus':True
-        })
-    )
     modelo_computador = forms.CharField(
         label='Modelo/marca da máquina',
         widget=forms.TextInput(attrs={
@@ -50,6 +42,7 @@ class CadastroMaquinaForm(forms.Form):
     )
     modelo_processador = forms.CharField(
         label='Modelo do processador',
+        required=False,
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o modelo do processador',
