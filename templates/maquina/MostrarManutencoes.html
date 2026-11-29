@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content%}
+
+<main>
+    <h2>Manutenções:</h2>
+    <hr>
+    <div class="quadro_mostrar">
+    {% for m in manutencoes %}
+        <div class="card_mostrar">
+            <h5>Máquina{{ m.maquina.modelo_computador }}</h5>
+            <p>Técnico: {{ m.tecnico.nome }}</p>
+            <p>Defeito: {{ m.procedimento }}</p>
+            <p>Data da entrada: {{ m.data }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p class="text-muted">Não há nenhuma manutenção cadastrada ainda.</p>
+    {% endfor %}
+    </div>
+
+</main>
+{% endblock %}

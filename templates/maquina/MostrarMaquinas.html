@@ -2,13 +2,14 @@
 {% block content%}
 
 <main>
-    <h3>Máquinas:</h2>
-
+    <h2>Máquinas:</h2>
+    <hr>
     <div class="quadro_mostrar">
     {% for m in maquinas %}
         <div class="card_mostrar">
-            <h5>Modelo/Marca da máquina: {{ m.modelo_computador }}</h5>
-            <h5>Modelo/Marca do processador: {{ m.modelo_processador }}</h5>
+            <h5>{{ m.modelo_computador }}</h5>
+            <p>Usuário: {{ m.usuario.nome }}</p>
+            <p>Modelo/Marca do processador: {{ m.modelo_processador }}</p>
             <p>Defeito: {{ m.defeito }}</p>
             <p>Data da entrada: {{ m.data }}</p>
         </div>

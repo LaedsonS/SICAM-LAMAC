@@ -40,4 +40,4 @@ def inicio(request):
     usuario = Usuario.objects.get(id=usuario_id)
     solicitacoes = (Solicitacao.objects.filter(usuario=usuario)).order_by('data')
 
-    return render(request, 'usuario/TelaInicial.html', {'usuario': usuario,'solicitacoes': solicitacoes,})
+    return render(request, 'usuario/TelaInicial.html', {'usuario': usuario,'solicitacoes': solicitacoes})

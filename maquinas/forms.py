@@ -1,4 +1,5 @@
 from django import forms
+from .models import Maquina
 
 class CadastroSolicitacao(forms.Form):
     modelo_computador = forms.CharField(
@@ -101,20 +102,13 @@ class EdicaoMaquinaForm(forms.Form):
         return cleaned_data
 
 class RegistrarManutencao(forms.Form):
-    maquina = forms.CharField(
+    maquina = forms.ModelChoiceField(
         label='Máquina',
-        widget = forms.TextInput(attrs={
+        queryset = Maquina.objects.all(),
+        empty_label = 'Selecione a máquina em que a manutenção foi feita.',
+        widget = forms.Select(attrs={
             'class':'form-control',
-            'placeholder':'Informe a máquina em que a manutenção foi feita',
-            'autocomplete':'name',
-        })
-    )
-    tecnico = forms.CharField(
-        label='Técnico',
-        widget = forms.TextInput(attrs={
-            'class':'form-control',
-            'placeholder':'Informe o técnico que fez manutenção',
-            'autocomplete':'name',
+            'autofocus': True,
         })
     )
     procedimento = forms.CharField(
@@ -123,15 +117,15 @@ class RegistrarManutencao(forms.Form):
             'class':'form-control',
             'placeholder':'Informe o procedimento realizado',
             'autocomplete':'name',
-            'autofocus':True
         })
     )
     data = forms.DateField(
         label='Data da realização da manutenção',
-        widget = forms.TextInput(attrs={
-            'class':'form-control',
-            'placeholder':'Informe a data em que a manutenção foi feita',
-            'autocomplete':'name',
+        widget = forms.DateInput(
+            format='%d-%m-%Y',
+            attrs={
+                'class':'form-control',
+                'type': 'date',
         })
     )
 

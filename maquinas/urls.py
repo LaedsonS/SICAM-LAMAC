@@ -8,5 +8,6 @@ urlpatterns = [
     path('buscar/', views.buscar, name='buscar_maquina'),
     path('editar/', views.editarMaquina, name='editar_maquina'),
     path('registrarManutencao/', views.registrarManutencao, name='registrar_manutencao'),
+    path('verManutencao/', views.verManutencoes, name='ver_manutencoes'),
     path('remover/', views.removerMaquina, name='remover_maquina')
 ]

@@ -27,6 +27,11 @@ def solicitacao(request):
     return render(request, 'maquina/Solicitacao.html', {'form':form})
     
 def adicionarMaquina(request):
+    usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+        return redirect('login_usuario')
+
+    usuario = Usuario.objects.get(id=usuario_id)
     if request.method == 'POST':
         form = CadastroMaquinaForm(request.POST)
         if form.is_valid():
@@ -34,7 +39,8 @@ def adicionarMaquina(request):
             Maquina.objects.create(
                 modelo_computador = dados['modelo_computador'],
                 modelo_processador = dados['modelo_processador'],
-                defeito = dados['defeito']
+                defeito = dados['defeito'],
+                usuario = usuario
             )
             return redirect('inicio')
     else:
@@ -42,15 +48,18 @@ def adicionarMaquina(request):
     return render(request, 'maquina/AdicionarMaquina.html', {'form':form})
 
 def registrarManutencao(request):
+    usuario_id = request.session.get('usuario_id')
     if request.method == 'POST':
         form = RegistrarManutencao(request.POST)
+        usuario = Usuario.objects.get(id = usuario_id)
+
         if form.is_valid():
             dados = form.cleaned_data
             Manutencao.objects.create(
-                tecnico = dados['tecnico'],
                 maquina = dados['maquina'],
                 procedimento = dados['procedimento'],
-                data = dados['data']
+                data = dados['data'],
+                tecnico = usuario
             )
             return redirect('inicio')
     else:
@@ -77,7 +86,15 @@ def verMaquinas(request):
     if not usuario_id:
         return redirect('login_usuario')
 
-    usuario = Usuario.objects.get(id=usuario_id)
-    maquinas = (Maquina.objects.filter(usuario=usuario)).order_by('data')
+    maquinas = (Maquina.objects.select_related('usuario')).order_by('data')
 
-    return render(request, 'maquina/MostrarMaquinas.html', {'usuario': usuario,'maquinas': maquinas})
+    return render(request, 'maquina/MostrarMaquinas.html', {'maquinas': maquinas})
+
+def verManutencoes(request):
+    usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+        return redirect('login_usuario')
+
+    manutencoes = (Manutencao.objects.select_related('maquina', 'tecnico')).order_by('data')
+
+    return render(request, 'maquina/MostrarManutencoes.html', {'manutencoes': manutencoes})

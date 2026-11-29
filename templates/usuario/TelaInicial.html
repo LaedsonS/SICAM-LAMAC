@@ -5,10 +5,11 @@
     <hr>
     <h3 class=>Suas solicitações:</h2>
 
-    <div class="quadro_solicitacoes">
+    <div class="quadro_mostrar">
     {% for s in solicitacoes %}
-        <div class="card_solicitacao">
+        <div class="card_mostrar">
             <h5>Modelo/Marca da máquina: {{ s.modelo_computador }}</h5>
+            <hr>
             <p>Problema: {{ s.problema }}</p>
             <p>Descrição: {{ s.descricao }}</p>
             <p>Data da solicitação: {{ s.data }}</p>
