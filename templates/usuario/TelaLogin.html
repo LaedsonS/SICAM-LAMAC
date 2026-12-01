@@ -47,15 +47,15 @@
     </main>
         
     <!-- Error -->
-        <div class="erro-login">
-            {% if form.non_field_errors %}
-            <div class="alert alert-danger"
-                role="alert" style="z-index: 1080;">
-                {% for error in form.non_field_errors %}{{ error }}{% endfor %}
-            </div>
-            {% endif %}
+    <div class="erro-login">
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger"
+            role="alert" style="z-index: 1080;">
+            {% for error in form.non_field_errors %}{{ error }}{% endfor %}
         </div>
-        
+        {% endif %}
+    </div>
+    
     <script src="{% static 'js/tempo.js' %}"></script>
 </body>
 </html>

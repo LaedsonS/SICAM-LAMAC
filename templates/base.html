@@ -44,8 +44,19 @@
             </div>
         </div>
     </nav>
-
+    <!-- Mensagem sucesso -->
+    <div class="sucesso-atualizacao">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+    </div>
     {% block content %}
     {% endblock %}
+
+    <script src="{% static 'js/tempo.js' %}"></script>
 </body>
 </html>

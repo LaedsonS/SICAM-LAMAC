@@ -13,12 +13,26 @@
             <p>Problema: {{ s.problema }}</p>
             <p>Descrição: {{ s.descricao }}</p>
             <p>Data da solicitação: {{ s.data }}</p>
+            
+            <div>
+                <!-- Remover solicitação -->
+                <form method="POST" action="{% url 'remover_solicitacao' s.id %}" onsubmit="return confirm('Remover esta solicitação?');">
+                    {% csrf_token %}
+                    
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                </form>
+                <!-- Editar solicitação -->
+                <a href="{% url 'editar_solicitacao' s.id %}">Editar solicitação</a>
+            </div>
         </div>
         <hr>
+        
+        
     {% empty %}
         <p class="text-muted">Você ainda não tem solicitações.</p>
     {% endfor %}
     </div>
+    
 
 </main>
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
     {% block content %}
     <main class="container-sm" id="AdicaoMaquina">
-        <h2>Solicitação</h2>
+        <h2>Criar Solicitação</h2>
         <hr>
         <form method="POST" action="{% url 'criar_solicitacao'%}">
             {% csrf_token %}

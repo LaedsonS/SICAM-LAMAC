@@ -1,5 +1,6 @@
-from django.shortcuts import render, redirect
-from .forms import CadastroMaquinaForm, EdicaoMaquinaForm, RegistrarManutencao, CadastroSolicitacao
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from .forms import CadastroMaquinaForm, EdicaoMaquinaForm, RegistrarManutencao, CadastroSolicitacao, EdicaoSolicitacaoForm
 from .models import Maquina, Solicitacao, Manutencao
 from usuarios.models import Usuario
 
@@ -24,8 +25,58 @@ def solicitacao(request):
             return redirect('inicio')
     else:
         form = CadastroSolicitacao()
-    return render(request, 'maquina/Solicitacao.html', {'form':form})
+    return render(request, 'maquina/CriarSolicitacao.html', {'form':form})
+
+def removerSolicitacao(request, id):
+    usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+        return redirect('login_usuario')
+
+    solicitacao = get_object_or_404(Solicitacao, id=id, usuario_id=usuario_id)
+
+    if request.method == 'POST':
+        solicitacao.delete()
+
+    return redirect('inicio')
+
+def editarSolicitacao(request, id):
+    usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+        return redirect('login_usuario')
+
+    solicitacao = get_object_or_404(Solicitacao, id=id, usuario_id=usuario_id)
     
+    if request.method == 'POST':
+        form = EdicaoSolicitacaoForm(request.POST)
+
+        if form.is_valid():
+            dados = form.cleaned_data
+            
+            if dados['modelo_maquina']:
+                solicitacao.modelo_computador = dados['modelo_maquina']
+            if dados['problema']:
+                solicitacao.problema = dados['problema']
+            if dados['proprietario']:
+                solicitacao.usuario = dados['proprietario']
+            if dados['data']:
+                solicitacao.data = dados['data']
+            solicitacao.descricao = dados['descricao']
+            
+            messages.success(request, 'Solicitação atualizada com sucesso!')
+            solicitacao.save()
+
+            return redirect('inicio')
+    else:
+        form = EdicaoSolicitacaoForm(initial={
+            'modelo_maquina': solicitacao.modelo_computador,
+            'problema': solicitacao.problema,
+            'descricao': solicitacao.descricao,
+            'data': solicitacao.data,
+            'proprietario': solicitacao.usuario,
+        })
+
+    return render(request, 'maquina/EdicaoSolicitacao.html', {'form':form, 'solicitacao' : solicitacao})
+
 def adicionarMaquina(request):
     usuario_id = request.session.get('usuario_id')
     if not usuario_id:
@@ -34,6 +85,7 @@ def adicionarMaquina(request):
     usuario = Usuario.objects.get(id=usuario_id)
     if request.method == 'POST':
         form = CadastroMaquinaForm(request.POST)
+
         if form.is_valid():
             dados = form.cleaned_data
             Maquina.objects.create(
@@ -49,6 +101,9 @@ def adicionarMaquina(request):
 
 def registrarManutencao(request):
     usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+            return redirect('login_usuario')
+    
     if request.method == 'POST':
         form = RegistrarManutencao(request.POST)
         usuario = Usuario.objects.get(id = usuario_id)
@@ -69,10 +124,12 @@ def registrarManutencao(request):
 def editarMaquina(request):
     if request.method == 'POST':
         form = EdicaoMaquinaForm(request.POST)
+        
         if form.is_valid():
             return redirect('inicio')
     else:
         form = EdicaoMaquinaForm()
+
     return render(request, 'maquina/EdicaoMaquina.html', {'form':form})
 
 def removerMaquina(request):
