@@ -3,7 +3,7 @@
 <main class="container-sm">
     <h2>Atualização da Máquina</h2>
     <hr>
-    <form method="POST" action="{% url 'editar_solicitacao' solicitacao.id%}">
+    <form method="POST" action="{% url 'editar_solicitacao' solicitacao.id %}">
         {% csrf_token %}
 
         <!-- Proprietário -->

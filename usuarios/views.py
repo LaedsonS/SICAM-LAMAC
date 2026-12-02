@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.hashers import make_password
 from .forms import CadastroForms, LoginForms
 from .models import Usuario
-from maquinas.models import Solicitacao
+from maquinas.models import Solicitacao, Maquina
 
 # Create your views here.
 def login(request):
@@ -40,4 +40,8 @@ def inicio(request):
     usuario = Usuario.objects.get(id=usuario_id)
     solicitacoes = (Solicitacao.objects.filter(usuario=usuario)).order_by('data')
 
-    return render(request, 'usuario/TelaInicial.html', {'usuario': usuario,'solicitacoes': solicitacoes})
+    context = {
+        'usuario' : usuario,
+        'solicitacoes' : solicitacoes,
+    }
+    return render(request, 'usuario/TelaInicial.html', context)

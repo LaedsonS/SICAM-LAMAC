@@ -83,13 +83,15 @@ class RegistrarManutencao(forms.Form):
             'autocomplete':'name',
         })
     )
-    data = forms.DateField(
-        label='Data da realização da manutenção',
-        widget = forms.DateInput(
-            format='%d-%m-%Y',
+    data = forms.DateTimeField(
+        label='Data de entrada',
+        input_formats=['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S'],
+        widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M:%S',
             attrs={
                 'class':'form-control',
-                'type': 'date',
+                'type': 'datetime-local',
+                'step': 1, # sem isso, o seletor mostra só horas e minutos. Com step=1, os segundos aparecem.
             }
         )
     )
@@ -99,6 +101,14 @@ class RegistrarManutencao(forms.Form):
         return cleaned_data
     
 class EdicaoSolicitacaoForm(forms.Form):
+    proprietario = forms.ModelChoiceField(
+        label='Proprietário a máquina',
+        queryset = Usuario.objects.all(),
+        empty_label = 'Selecione o proprietário da solicitação.',
+        widget = forms.Select(attrs={
+            'class':'form-control',
+            'autofocus':True
+    }))
     modelo_maquina = forms.CharField(
         label='Modelo/marca da máquina',
         widget=forms.TextInput(attrs={
@@ -137,29 +147,21 @@ class EdicaoSolicitacaoForm(forms.Form):
             }
         )
     )
-    proprietario = forms.ModelChoiceField(
-        label='Proprietário a máquina',
-        queryset = Usuario.objects.all(),
-        empty_label = 'Selecione o proprietário da solicitação.',
-        widget = forms.Select(attrs={
-            'class':'form-control',
-            'autofocus':True
-        }))
     
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
 
 class EdicaoMaquinaForm(forms.Form):
-    proprietario = forms.CharField(
+    proprietario = forms.ModelChoiceField(
         label='Proprietário a máquina',
-        widget = forms.TextInput(attrs={
+        queryset = Usuario.objects.all(),
+        empty_label = 'Selecione o proprietário da máquina.',
+        widget = forms.Select(attrs={
             'class':'form-control',
-            'placeholder':'Informe o nome do proprietário da máquina',
-            'autocomplete':'name',
             'autofocus':True
         }))
-    modelo_maquina = forms.CharField(
+    modelo_computador = forms.CharField(
         label='Modelo/marca da máquina',
         widget=forms.TextInput(attrs={
             'class':'form-control',
@@ -168,10 +170,10 @@ class EdicaoMaquinaForm(forms.Form):
         })
     )
     modelo_processador = forms.CharField(
-        label='Modelo do processador',
+        label='Modelo do processador da máquina',
         widget=forms.TextInput(attrs={
             'class':'form-control',
-            'placeholder':'Informe o modelo do processador',
+            'placeholder':'Informe o modelo/marca da máquina',
             'autocomplete':'name',
         })
     )
@@ -187,4 +189,3 @@ class EdicaoMaquinaForm(forms.Form):
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
-

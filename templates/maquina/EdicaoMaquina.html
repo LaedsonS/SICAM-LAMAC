@@ -3,7 +3,7 @@
 <main class="container-sm">
     <h2>Atualização da Máquina</h2>
     <hr>
-    <form method="POST" action="{% url 'editar_maquina'%}">
+    <form method="POST" action="{% url 'editar_maquina' maquina.id %}">
         {% csrf_token %}
 
         <!-- Proprietário -->
@@ -16,15 +16,15 @@
             {% endfor %}
         </div>
 
-        <!-- Modelo -->
+        <!-- Modelo Computador -->
         <div class=" mb-3" id="input">
-            <label for="{{form.modelo_maquina.id_for_label}}">{{form.modelo_maquina.label}}</label>
-            {{form.modelo_maquina}}
+            <label for="{{form.modelo_computador.id_for_label}}">{{form.modelo_computador.label}}</label>
+            {{form.modelo_computador}}
             
-            {% for error in form.modelo_maquina.errors%}
+            {% for error in form.modelo_computador.errors%}
                 <div>{{ error }}</div>
             {% endfor %}
-        </div>
+        </div>  
 
         <!-- Modelo do processador -->
         <div class=" mb-3" id="input">
@@ -49,7 +49,7 @@
         <hr>
         <div class="d-grid gap-2 col-6 mx-auto">
             <button type="submit">Atualizar infomações da máquina</button>
-            <a href="{% url 'inicio'%}">Cancelar atualização da máquina</a>
+            <a href="{% url 'ver_maquinas'%}">Cancelar atualização da máquina</a>
         </div>
     </form>
 </main>
