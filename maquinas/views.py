@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .forms import CadastroMaquinaForm, EdicaoMaquinaForm, RegistrarManutencao, CadastroSolicitacao, EdicaoSolicitacaoForm, EdicaoManutencaoForm
+from .forms import CadastroMaquinaForm, EdicaoMaquinaForm, RegistrarManutencao, CadastroSolicitacaoForm, EdicaoSolicitacaoForm, EdicaoManutencaoForm
 from .models import Maquina, Solicitacao, Manutencao
 from usuarios.models import Usuario
 
@@ -12,7 +12,7 @@ def criarSolicitacao(request):
 
     usuario = Usuario.objects.get(id=usuario_id)
     if request.method == 'POST':
-        form = CadastroSolicitacao(request.POST)
+        form = CadastroSolicitacaoForm(request.POST)
         if form.is_valid():
             dados = form.cleaned_data
             Solicitacao.objects.create(
@@ -24,7 +24,7 @@ def criarSolicitacao(request):
             messages.success(request, 'Solicitação criada com sucesso.')
             return redirect('inicio')
     else:
-        form = CadastroSolicitacao()
+        form = CadastroSolicitacaoForm()
     return render(request, 'maquina/CriarSolicitacao.html', {'form':form})
 
 def removerSolicitacao(request, id):

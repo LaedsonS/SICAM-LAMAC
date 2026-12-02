@@ -4,7 +4,7 @@ from django.contrib.auth.hashers import check_password
 
 class CadastroForms(forms.Form):
     nome = forms.CharField(
-        label='Nome',
+        label='Nome *',
         widget = forms.TextInput(attrs={
             'class' : 'form-control',
             'placeholder' : 'Informe seu nome',
@@ -13,7 +13,7 @@ class CadastroForms(forms.Form):
         })
     )
     matricula = forms.CharField(
-        label='Matricula',
+        label='Matricula *',
         widget= forms.TextInput(attrs={
             'class' : 'form-control',
             'placeholder' : 'Informe sua matrícula',
@@ -21,7 +21,7 @@ class CadastroForms(forms.Form):
         })
     )
     email = forms.EmailField(
-        label='E-mail',
+        label='E-mail *',
         widget = forms.EmailInput(attrs={
             'class' : 'form-control',
             'placeholder' : 'Informe seu email para contato',
@@ -29,7 +29,7 @@ class CadastroForms(forms.Form):
         })
     )
     senha = forms.CharField(
-        label='Senha',
+        label='Senha *',
         widget=forms.PasswordInput(attrs={
             'class' : 'form-control',
             'placeholder' : 'Informe sua senha',
@@ -37,7 +37,7 @@ class CadastroForms(forms.Form):
         })
     )
     confirmar_senha = forms.CharField(
-        label='Confirmar senha', 
+        label='Confirmar senha *', 
         widget=forms.PasswordInput(attrs={
             'class' : 'form-control',
             'placeholder' : 'Informe sua senha',
@@ -63,7 +63,7 @@ class CadastroForms(forms.Form):
 
 class LoginForms(forms.Form):
     matricula = forms.CharField(
-        label='Matricula',
+        label='Matricula *',
         widget= forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe sua matrícula',
@@ -73,7 +73,7 @@ class LoginForms(forms.Form):
         })
     )
     senha = forms.CharField(
-        label='Senha',
+        label='Senha *',
         widget=forms.PasswordInput(attrs={
             'class':'form-control',
             'placeholder':'Informe sua senha',

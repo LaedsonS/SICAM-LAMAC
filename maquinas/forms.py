@@ -2,9 +2,9 @@ from django import forms
 from .models import Maquina
 from usuarios.models import Usuario
 
-class CadastroSolicitacao(forms.Form):
+class CadastroSolicitacaoForm(forms.Form):
     modelo_computador = forms.CharField(
-        label='Modelo ou Marca',
+        label='Modelo ou Marca *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o modelo/marca da máquina',
@@ -12,7 +12,7 @@ class CadastroSolicitacao(forms.Form):
         })
     )
     problema = forms.CharField(
-        label='Problema',
+        label='Problema *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o problema da máquina',
@@ -20,7 +20,7 @@ class CadastroSolicitacao(forms.Form):
         })
     )
     descricao = forms.CharField(
-            label='Descricao',
+            label='Descricao *',
             required=False,
             widget=forms.Textarea(attrs={
                 'class':'form-control',
@@ -36,7 +36,7 @@ class CadastroSolicitacao(forms.Form):
 
 class CadastroMaquinaForm(forms.Form):
     modelo_computador = forms.CharField(
-        label='Modelo/marca da máquina',
+        label='Modelo/marca da máquina *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o modelo/marca da máquina',
@@ -53,7 +53,7 @@ class CadastroMaquinaForm(forms.Form):
         })
     )
     defeito = forms.CharField(
-        label='Defeito',
+        label='Defeito *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o defeito da máquina',
@@ -67,7 +67,7 @@ class CadastroMaquinaForm(forms.Form):
 
 class RegistrarManutencao(forms.Form):
     maquina = forms.ModelChoiceField(
-        label='Máquina',
+        label='Máquina *',
         queryset = Maquina.objects.all(),
         empty_label = 'Selecione a máquina em que a manutenção foi feita.',
         widget = forms.Select(attrs={
@@ -76,7 +76,7 @@ class RegistrarManutencao(forms.Form):
         })
     )
     procedimento = forms.CharField(
-        label='Procedimento realizado',
+        label='Procedimento realizado *',
         widget = forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o procedimento realizado',
@@ -84,7 +84,7 @@ class RegistrarManutencao(forms.Form):
         })
     )
     data = forms.DateTimeField(
-        label='Data de entrada',
+        label='Data de entrada *',
         input_formats=['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S'],
         widget = forms.DateTimeInput(
             format='%Y-%m-%dT%H:%M:%S',
@@ -102,7 +102,7 @@ class RegistrarManutencao(forms.Form):
     
 class EdicaoSolicitacaoForm(forms.Form):
     proprietario = forms.ModelChoiceField(
-        label='Proprietário a máquina',
+        label='Proprietário a máquina *',
         queryset = Usuario.objects.all(),
         empty_label = 'Selecione o proprietário da solicitação.',
         widget = forms.Select(attrs={
@@ -110,7 +110,7 @@ class EdicaoSolicitacaoForm(forms.Form):
             'autofocus':True
     }))
     modelo_maquina = forms.CharField(
-        label='Modelo/marca da máquina',
+        label='Modelo/marca da máquina *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o modelo/marca da máquina',
@@ -118,7 +118,7 @@ class EdicaoSolicitacaoForm(forms.Form):
         })
     )
     problema = forms.CharField(
-        label='Problema',
+        label='Problema *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o defeito da máquina',
@@ -136,7 +136,7 @@ class EdicaoSolicitacaoForm(forms.Form):
         })
     )
     data = forms.DateTimeField(
-        label='Data de entrada',
+        label='Data de entrada *',
         input_formats=['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S'],
         widget = forms.DateTimeInput(
             format='%Y-%m-%dT%H:%M:%S',
@@ -154,7 +154,7 @@ class EdicaoSolicitacaoForm(forms.Form):
 
 class EdicaoMaquinaForm(forms.Form):
     proprietario = forms.ModelChoiceField(
-        label='Proprietário a máquina',
+        label='Proprietário a máquina *',
         queryset = Usuario.objects.all(),
         empty_label = 'Selecione o proprietário da máquina.',
         widget = forms.Select(attrs={
@@ -162,7 +162,7 @@ class EdicaoMaquinaForm(forms.Form):
             'autofocus':True
         }))
     modelo_computador = forms.CharField(
-        label='Modelo/marca da máquina',
+        label='Modelo/marca da máquina *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o modelo/marca da máquina',
@@ -170,7 +170,7 @@ class EdicaoMaquinaForm(forms.Form):
         })
     )
     modelo_processador = forms.CharField(
-        label='Modelo do processador da máquina',
+        label='Modelo do processador da máquina *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o modelo/marca da máquina',
@@ -178,7 +178,7 @@ class EdicaoMaquinaForm(forms.Form):
         })
     )
     defeito = forms.CharField(
-        label='Defeito',
+        label='Defeito *',
         widget=forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o defeito da máquina',
@@ -192,7 +192,7 @@ class EdicaoMaquinaForm(forms.Form):
 
 class EdicaoManutencaoForm(forms.Form):
     maquina = forms.ModelChoiceField(
-        label='Máquina',
+        label='Máquina *',
         queryset = Maquina.objects.all(),
         empty_label = 'Selecione a máquina em que a manutenção foi feita.',
         widget = forms.Select(attrs={
@@ -201,7 +201,7 @@ class EdicaoManutencaoForm(forms.Form):
         })
     )
     tecnico = forms.ModelChoiceField(
-            label='Técnico que fez a manutenção',
+            label='Técnico que fez a manutenção *',
             queryset = Usuario.objects.all(),
             empty_label = 'Selecione o técnico que realizou a manutenção.',
             widget = forms.Select(attrs={
@@ -210,7 +210,7 @@ class EdicaoManutencaoForm(forms.Form):
         })
     )
     procedimento = forms.CharField(
-        label='Procedimento realizado',
+        label='Procedimento realizado *',
         widget = forms.TextInput(attrs={
             'class':'form-control',
             'placeholder':'Informe o procedimento realizado',
@@ -218,7 +218,7 @@ class EdicaoManutencaoForm(forms.Form):
         })
     )
     data = forms.DateTimeField(
-        label='Data de entrada',
+        label='Data de entrada *',
         input_formats=['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S'],
         widget = forms.DateTimeInput(
             format='%Y-%m-%dT%H:%M:%S',
