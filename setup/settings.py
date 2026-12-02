@@ -85,6 +85,17 @@ DATABASES = {
     }
 }
 
+# Tentativa de por o MySQL, deu errado, falta o driver mysqlclient
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': '20231164010015db_sammibb',
+#         'USER' : '20231164010015',
+#         'PASSWORD' : '20231164010015+costa',
+#         'HOST' : '10.255.0.4',
+#         'PORT' : '3306'
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

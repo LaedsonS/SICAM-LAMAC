@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from .forms import CadastroMaquinaForm, EdicaoMaquinaForm, RegistrarManutencao, CadastroSolicitacao, EdicaoSolicitacaoForm
+from .forms import CadastroMaquinaForm, EdicaoMaquinaForm, RegistrarManutencao, CadastroSolicitacao, EdicaoSolicitacaoForm, EdicaoManutencaoForm
 from .models import Maquina, Solicitacao, Manutencao
 from usuarios.models import Usuario
 
@@ -21,7 +21,7 @@ def criarSolicitacao(request):
                 descricao = dados['descricao'],
                 usuario = usuario
             )
-
+            messages.success(request, 'Solicitação criada com sucesso.')
             return redirect('inicio')
     else:
         form = CadastroSolicitacao()
@@ -36,6 +36,7 @@ def removerSolicitacao(request, id):
 
     if request.method == 'POST':
         solicitacao.delete()
+        messages.success(request, 'Solicitação removida com sucesso')
 
     return redirect('inicio')
 
@@ -94,6 +95,7 @@ def adicionarMaquina(request):
                 defeito = dados['defeito'],
                 usuario = usuario
             )
+            messages.success(request, 'Máquina cadastrada com sucesso!')
             return redirect('inicio')
     else:
         form = CadastroMaquinaForm()
@@ -116,6 +118,7 @@ def removerMaquina(request, id):
     maquina = get_object_or_404(Maquina, id=id, usuario_id=usuario_id)
 
     if request.method =='POST':
+        messages.success(request, 'Máquina removida com sucesso!')
         maquina.delete()
 
     return redirect('ver_maquinas')
@@ -142,7 +145,7 @@ def editarMaquina(request, id):
             if dados['defeito']:
                 maquina.defeito = dados['defeito']
             
-            messages.success(request, 'Ma´quina atualizada com sucesso!')
+            messages.success(request, 'Máquina atualizada com sucesso!')
             maquina.save()
 
             return redirect('inicio')
@@ -174,13 +177,11 @@ def registrarManutencao(request):
                 data = dados['data'],
                 tecnico = usuario
             )
+            messages.success(request, 'Manutenção registrada com sucesso!')
             return redirect('inicio')
     else:
         form = RegistrarManutencao()
-    return render(request, 'maquina/RegistrarManutencao.html',{'form':form})
-
-def buscar(request):
-    return render(request, 'maquina/BuscarMaquina.html')
+    return render(request, 'maquina/AdicionarManutencao.html',{'form':form})
 
 def verManutencoes(request):
     usuario_id = request.session.get('usuario_id')
@@ -190,3 +191,54 @@ def verManutencoes(request):
     manutencoes = (Manutencao.objects.select_related('maquina', 'tecnico')).order_by('data')
 
     return render(request, 'maquina/MostrarManutencoes.html', {'manutencoes': manutencoes})
+
+def removerManutencao(request, id):
+    usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+        return redirect('login_usuario')
+    
+    manutencao = get_object_or_404(Manutencao, id=id, tecnico_id=usuario_id)
+
+    if request.method =='POST':
+        messages.success(request, 'Manutenção removida com sucesso!')
+        manutencao.delete()
+
+    return redirect('ver_maquinas')
+
+def editarManutencao(request, id):
+    usuario_id = request.session.get('usuario_id')
+    if not usuario_id:
+        return redirect('login_usuario')
+
+   
+    manutencao = get_object_or_404(Manutencao, id=id, tecnico_id=usuario_id)
+    
+    if request.method == 'POST':
+        form = EdicaoManutencaoForm(request.POST)
+
+        if form.is_valid():
+            dados = form.cleaned_data
+
+            if dados['tecnico']:
+                manutencao.tecnico = dados['tecnico']
+            if dados['maquina']:
+                manutencao.maquina = dados['maquina']
+            if dados['procedimento']:
+                manutencao.procedimento = dados['procedimento']
+            if dados['data']:
+                manutencao.data = dados['data']
+            
+            manutencao.save()
+            messages.success(request, 'Manutenção atualizada com sucesso!')
+
+            return redirect('inicio')
+    else:
+        form = EdicaoManutencaoForm(initial={
+            'tecnico': manutencao.tecnico,
+            'maquina': manutencao.maquina,
+            'procedimento': manutencao.procedimento,
+            'data': manutencao.data,
+        })
+
+    return render(request, 'maquina/EdicaoManutencao.html', {'form': form, 'manutencao': manutencao})
+    

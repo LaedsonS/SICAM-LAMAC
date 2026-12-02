@@ -9,8 +9,8 @@ urlpatterns = [
     path('maquinas/', views.verMaquinas, name='ver_maquinas'),
     path('maquinas/<int:id>/remover/', views.removerMaquina, name='remover_maquina'),
     path('maquinas/<int:id>/editar/', views.editarMaquina, name='editar_maquina'),
-    path('buscar/', views.buscar, name='buscar_maquina'),
-    path('registrarManutencao/', views.registrarManutencao, name='registrar_manutencao'),
-    path('verManutencao/', views.verManutencoes, name='ver_manutencoes'),
-    
+    path('manutencao/', views.verManutencoes, name='ver_manutencoes'),
+    path('manutencao/registrar', views.registrarManutencao, name='registrar_manutencao'),
+    path('manutencao/<int:id>/remover', views.removerManutencao, name='remover_manutencoes'),
+    path('manutencao/<int:id>/editar/', views.editarManutencao, name='editar_manutencoes'),
 ]

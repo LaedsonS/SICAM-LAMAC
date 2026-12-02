@@ -31,9 +31,10 @@
                     <li class="nav-item">
                         <a class="nav-link active" href="{% url 'ver_manutencoes'%}">Consultar Manutenção</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="{% url 'login_usuario'%}">Sair</a>
-                    </li>
+                    <form method="POST" action="{% url 'logout_usuario' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link">Sair</button>
+                    </form>
                 </ul>
             </div>
         </div>

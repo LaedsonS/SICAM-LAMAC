@@ -189,3 +189,47 @@ class EdicaoMaquinaForm(forms.Form):
     def clean(self):
         cleaned_data = super().clean()
         return cleaned_data
+
+class EdicaoManutencaoForm(forms.Form):
+    maquina = forms.ModelChoiceField(
+        label='Máquina',
+        queryset = Maquina.objects.all(),
+        empty_label = 'Selecione a máquina em que a manutenção foi feita.',
+        widget = forms.Select(attrs={
+            'class':'form-control',
+            'autofocus': True,
+        })
+    )
+    tecnico = forms.ModelChoiceField(
+            label='Técnico que fez a manutenção',
+            queryset = Usuario.objects.all(),
+            empty_label = 'Selecione o técnico que realizou a manutenção.',
+            widget = forms.Select(attrs={
+                'class':'form-control',
+                'autofocus':True
+        })
+    )
+    procedimento = forms.CharField(
+        label='Procedimento realizado',
+        widget = forms.TextInput(attrs={
+            'class':'form-control',
+            'placeholder':'Informe o procedimento realizado',
+            'autocomplete':'name',
+        })
+    )
+    data = forms.DateTimeField(
+        label='Data de entrada',
+        input_formats=['%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S'],
+        widget = forms.DateTimeInput(
+            format='%Y-%m-%dT%H:%M:%S',
+            attrs={
+                'class':'form-control',
+                'type': 'datetime-local',
+                'step': 1, # sem isso, o seletor mostra só horas e minutos. Com step=1, os segundos aparecem.
+            }
+        )
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        return cleaned_data

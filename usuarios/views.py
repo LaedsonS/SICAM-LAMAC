@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib import messages
 from django.contrib.auth.hashers import make_password
 from .forms import CadastroForms, LoginForms
 from .models import Usuario
@@ -15,6 +16,11 @@ def login(request):
         form = LoginForms()
 
     return render(request, 'usuario/TelaLogin.html', {'form':form})
+
+def logout(request):
+    if request.method == 'POST':
+        request.session.flush()
+    return redirect('login_usuario')
 
 def cadastro(request):
     if request.method == "POST":
