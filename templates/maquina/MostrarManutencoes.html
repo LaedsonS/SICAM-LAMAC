@@ -6,24 +6,25 @@
     <hr>
     <div class="quadro_mostrar">
     {% for m in manutencoes %}
-        <div class="card_mostrar">
-            <h5>Máquina: {{ m.maquina.modelo_computador }}</h5>
-            <p>Técnico: {{ m.tecnico.nome }}</p>
-            <p>Defeito: {{ m.procedimento }}</p>
-            <p>Data da entrada: {{ m.data }}</p>
+        {% if m.removida == False %}
+            <div class="card_mostrar">
+                <h5>Máquina: {{ m.maquina.modelo_computador }}</h5>
+                <p>Técnico: {{ m.tecnico.nome }}</p>
+                <p>Defeito: {{ m.procedimento }}</p>
+                <p>Data da entrada: {{ m.data }}</p>
 
-            <div>
-                <!-- Remover maquina -->
-                <form method="POST" action="{% url 'remover_manutencoes' m.id %}" onsubmit="return confirm('Remover esta manutenção?');">
-                    {% csrf_token %}
-                    
-                    <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
-                </form>
-                <!-- Editar maquina -->
-                <a href="{% url 'editar_manutencoes' m.id %}">Editar Manutenção</a>
+                <div>
+                    <!-- Remover maquina -->
+                    <form method="POST" action="{% url 'remover_manutencoes' m.id %}" onsubmit="return confirm('Remover esta manutenção?');">
+                        {% csrf_token %}
+                        
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                    </form>
+                    <!-- Editar maquina -->
+                    <a href="{% url 'editar_manutencoes' m.id %}">Editar Manutenção</a>
+                </div>
             </div>
-        </div>
-        <hr>
+        {% endif %}
     {% empty %}
         <p class="text-muted">Não há nenhuma manutenção cadastrada ainda.</p>
     {% endfor %}

@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.hashers import make_password
 from .forms import CadastroForms, LoginForms
 from .models import Usuario
-from maquinas.models import Solicitacao, Maquina
+from maquinas.models import Solicitacao
 
 # Create your views here.
 def login(request):

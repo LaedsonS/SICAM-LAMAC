@@ -35,7 +35,7 @@ def removerSolicitacao(request, id):
     solicitacao = get_object_or_404(Solicitacao, id=id, usuario_id=usuario_id)
 
     if request.method == 'POST':
-        solicitacao.delete()
+        solicitacao.remover()
         messages.success(request, 'Solicitação removida com sucesso')
 
     return redirect('inicio')
@@ -119,7 +119,7 @@ def removerMaquina(request, id):
 
     if request.method =='POST':
         messages.success(request, 'Máquina removida com sucesso!')
-        maquina.delete()
+        maquina.remover()
 
     return redirect('ver_maquinas')
 
@@ -201,7 +201,7 @@ def removerManutencao(request, id):
 
     if request.method =='POST':
         messages.success(request, 'Manutenção removida com sucesso!')
-        manutencao.delete()
+        manutencao.remover()
 
     return redirect('ver_maquinas')
 
