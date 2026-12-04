@@ -20,7 +20,7 @@ class CadastroSolicitacaoForm(forms.Form):
         })
     )
     descricao = forms.CharField(
-            label='Descricao *',
+            label='Descricao',
             required=False,
             widget=forms.Textarea(attrs={
                 'class':'form-control',
